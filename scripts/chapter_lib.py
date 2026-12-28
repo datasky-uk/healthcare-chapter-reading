@@ -11,20 +11,18 @@ import re
 
 from supa import ROOT, request
 
-# Chapter structure: title, main-text word budget and planned first citations (Part A of the outline)
+# Chapter structure: title, main-text word budget and first citations (Part A of the outline, refocused December 2026)
 SECTIONS = {
-    1: ("Introduction and approach", 300, 2),
-    2: ("Technological foundations", 400, 4),
-    3: ("Diagnostics: imaging, signals and clinical reasoning", 550, 9),
-    4: ("Clinical decision support, workflow and operations", 450, 6),
-    5: ("Biomedical research and drug discovery", 450, 6),
-    6: ("AI and the expanding biomedical literature", 700, 11),
-    7: ("Emerging models of evidence synthesis", 650, 7),
-    8: ("Cross-cutting challenges: bias, safety and governance", 400, 8),
-    9: ("Conclusions and future directions", 200, 0),
+    1: ("Introduction", 350, 3),
+    2: ("Where AI already performs", 500, 7),
+    3: ("How long adoption took, and what it needed", 600, 9),
+    4: ("Promising tools not yet in use", 600, 10),
+    5: ("The opportunity cost of delay", 700, 8),
+    6: ("Why uptake is slow", 500, 9),
+    7: ("Regulation: finding the middle course", 550, 10),
+    8: ("Conclusion", 250, 0),
 }
-TITLE = ("Artificial Intelligence in Healthcare: Current Capabilities and Emerging Directions "
-         "for Clinical Practice and Biomedical Research")
+TITLE = "Artificial Intelligence in Healthcare: The Cost of Waiting"
 WORD_LIMIT = (5000, 6000)
 
 CITE_RE = re.compile(r"\[@([^\]]+)\]")

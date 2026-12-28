@@ -7,10 +7,9 @@
   const dialog = document.getElementById('paper-dialog');
 
   const SECTIONS = {
-    1: 'Introduction and approach', 2: 'Technological foundations', 3: 'Diagnostics',
-    4: 'Decision support, workflow and operations', 5: 'Biomedical research and drug discovery',
-    6: 'AI and the expanding literature', 7: 'Emerging models of evidence synthesis',
-    8: 'Bias, safety and governance', 9: 'Conclusions and future directions',
+    1: 'Introduction', 2: 'Where AI already performs', 3: 'How long adoption took, and what it needed',
+    4: 'Promising tools not yet in use', 5: 'The opportunity cost of delay', 6: 'Why uptake is slow',
+    7: 'Regulation: finding the middle course', 8: 'Conclusion',
   };
   const TAGS = {
     essential: { label: 'Essential read', need: 2 },
@@ -367,11 +366,11 @@
       state.section_versions.length ? (() => {
         const aiClaims = state.draft_claims.filter((c) => c.basis !== 'reader' && c.status !== 'dropped');
         const checked = aiClaims.filter((c) => reviewsOf(c.id).length).length;
-        const approved = [2, 3, 4, 5, 6, 7, 8].filter((sec) => { const v = latestVersion(sec); return v && approvalsOf(v.id).length >= 2; }).length;
+        const approved = [1, 2, 3, 4, 5, 6, 7, 8].filter((sec) => { const v = latestVersion(sec); return v && approvalsOf(v.id).length >= 2; }).length;
         return h('section', { class: 'card stack' },
           h('div', { class: 'section-head' }, h('h2', {}, 'Writing the chapter'), h('a', { href: '#/chapter' }, 'Open the chapter')),
           stageBanner(),
-          h('p', {}, `${checked} of ${aiClaims.length} claims checked · ${new Set(state.paper_reviews.map((r) => r.paper_id)).size} papers with a decision · ${approved} of 7 sections approved · ${chapterCounts().total.toLocaleString()} words`));
+          h('p', {}, `${checked} of ${aiClaims.length} claims checked · ${new Set(state.paper_reviews.map((r) => r.paper_id)).size} papers with a decision · ${approved} of 8 sections approved · ${chapterCounts().total.toLocaleString()} words`));
       })() : null,
       h('section', { class: 'card stack' },
         h('h2', {}, 'Progress by tag'),
@@ -1167,11 +1166,11 @@
       const approvals = v ? approvalsOf(v.id).length : 0;
       return h('tr', {},
         h('td', {}, v ? h('a', { href: `#/chapter/${sec}` }, `${sec}. ${info.title}`) : `${sec}. ${info.title}`),
-        h('td', {}, v ? `v${v.version} · ${v.created_by ? readerName(v.created_by) : 'AI'}` : (sec === 1 || sec === 9 ? 'written last' : 'not yet')),
+        h('td', {}, v ? `v${v.version} · ${v.created_by ? readerName(v.created_by) : 'AI'}` : 'not yet'),
         h('td', { class: 'num' + (c && c.text > info.word_budget * 1.1 ? ' over' : '') }, `${c ? c.text : '—'} / ${info.word_budget}`),
         h('td', { class: 'num' }, c ? String(c.notes) : '—'),
         h('td', { class: 'num' }, claims.length ? `${reviewed} / ${claims.length}` : '—'),
-        h('td', { class: 'num' + (approvals >= 2 ? ' ok' : '') }, v && sec >= 2 && sec <= 8 ? `${approvals} / 2` : '—'));
+        h('td', { class: 'num' + (approvals >= 2 ? ' ok' : '') }, v ? `${approvals} / 2` : '—'));
     });
     const pct = Math.min(100, (100 * counts.total) / WORD_LIMIT[1]);
     mount(h('div', { class: 'stack-lg' },
@@ -1217,7 +1216,7 @@
     const approvals = approvalsOf(v.id);
     const iApproved = approvals.some((a) => a.user_id === uid());
     const earlier = !iApproved && state.section_approvals.some((a) => a.user_id === uid() && versionsOf(s).some((x) => x.id === a.section_version_id));
-    const reviewable = s >= 2 && s <= 8;
+    const reviewable = s >= 1 && s <= 8;
     const open = stage() === 'section_review' && reviewable;
     const claimItem = (cl) => {
       const p = paperById(cl.paper_id) || {};

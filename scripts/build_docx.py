@@ -7,7 +7,7 @@ renders a PDF with LibreOffice so the layout can be checked.
 
   python3 scripts/build_docx.py                       # -> ../chapter/AI_in_Healthcare_chapter.docx
   python3 scripts/build_docx.py --reference template.docx   # use the publisher's Word template
-  python3 scripts/build_docx.py --allow-unapproved    # build even if sections 2-8 lack two approvals
+  python3 scripts/build_docx.py --allow-unapproved    # build even if sections lack two approvals
   python3 scripts/build_docx.py --upload              # also put it on the Materials page
 """
 import argparse

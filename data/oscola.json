@@ -814,5 +814,121 @@
  "s8-lekadir-k-2025": {
   "full": "Karim Lekadir and others, 'FUTURE-AI: International Consensus Guideline for Trustworthy and Deployable Artificial Intelligence in Healthcare' (2025) 388 BMJ e081554.",
   "short": "Lekadir and others"
+ },
+ "n-floridi-l-2018": {
+  "full": "Luciano Floridi and others, 'AI4People—An Ethical Framework for a Good AI Society: Opportunities, Risks, Principles, and Recommendations' (2018) 28 Minds and Machines 689.",
+  "short": "Floridi and others"
+ },
+ "n-pagallo-u-2024": {
+  "full": "Ugo Pagallo and others, 'The Underuse of AI in the Health Sector: Opportunity Costs, Success Stories, Risks and Recommendations' (2024) 14 Health and Technology 1.",
+  "short": "Pagallo and others"
+ },
+ "n-lauritzen-ad-2024": {
+  "full": "Andreas D Lauritzen and others, 'Early Indicators of the Impact of Using AI in Mammography Screening for Breast Cancer' (2024) 311 Radiology e232479.",
+  "short": "Lauritzen and others"
+ },
+ "n-abramoff-md-2018": {
+  "full": "Michael D Abràmoff and others, 'Pivotal Trial of an Autonomous AI-Based Diagnostic System for Detection of Diabetic Retinopathy in Primary Care Offices' (2018) 1 npj Digital Medicine 39.",
+  "short": "Abràmoff and others"
+ },
+ "n-rao-vm-2010": {
+  "full": "Vijay M Rao and others, 'How Widely Is Computer-Aided Detection Used in Screening and Diagnostic Mammography?' (2010) 7 Journal of the American College of Radiology 802.",
+  "short": "Rao and others"
+ },
+ "n-fenton-jj-2007": {
+  "full": "Joshua J Fenton and others, 'Influence of Computer-Aided Detection on Performance of Screening Mammography' (2007) 356 New England Journal of Medicine 1399.",
+  "short": "Fenton and others"
+ },
+ "n-lehman-cd-2015": {
+  "full": "Constance D Lehman and others, 'Diagnostic Accuracy of Digital Screening Mammography With and Without Computer-Aided Detection' (2015) 175 JAMA Internal Medicine 1828.",
+  "short": "Lehman and others"
+ },
+ "n-satheesh-s-2026": {
+  "full": "S Satheesh, R Calotti and H Bair, 'Early Adoption of Autonomous Artificial Intelligence Screening for Diabetic Retinopathy After Introduction of Medicare Billing Code 92229' (2026) 33 Ophthalmic Epidemiology 652.",
+  "short": "Satheesh, Calotti and Bair"
+ },
+ "n-wu-k-2024": {
+  "full": "Kevin Wu and others, 'Characterizing the Clinical Adoption of Medical AI Devices through US Insurance Claims' (2024) 1(1) NEJM AI AIoa2300030.",
+  "short": "Wu and others"
+ },
+ "n-us-fda-list-2026": {
+  "full": "US Food and Drug Administration, 'Artificial Intelligence-Enabled Medical Devices' (9 December 2026) <https://www.fda.gov/medical-devices/digital-health-center-excellence/artificial-intelligence-enabled-medical-devices> accessed 28 December 2026.",
+  "short": "FDA, 'AI-Enabled Medical Devices'"
+ },
+ "n-uk-nsc-2026": {
+  "full": "UK National Screening Committee, 'Breast Cancer' (UK NSC recommendation) <https://view-health-screening-recommendations.service.gov.uk/breast-cancer/> accessed 28 December 2026.",
+  "short": "UK NSC, 'Breast Cancer'"
+ },
+ "n-dhsc-edith-2025": {
+  "full": "Department of Health and Social Care, 'World-Leading AI Trial to Tackle Breast Cancer Launched' (4 February 2025) <https://www.gov.uk/government/news/world-leading-ai-trial-to-tackle-breast-cancer-launched> accessed 28 December 2026.",
+  "short": "DHSC, 'AI Trial'"
+ },
+ "n-rcr-2026": {
+  "full": "Royal College of Radiologists, *Clinical Radiology Workforce Census 2025* (RCR 2026) <https://www.rcr.ac.uk/media/n1fjvrv4/rcr-2025-clinical-radiology-workforce-census-report.pdf> accessed 28 December 2026.",
+  "short": "RCR, *Workforce Census 2025*"
+ },
+ "n-us-fda-genai-2026": {
+  "full": "US Food and Drug Administration, *Considerations for the Regulation of Generative AI-Enabled Medical Devices* (Discussion Paper, August 2026) <https://www.fda.gov/medical-devices/digital-health-center-excellence/considerations-regulation-generative-ai-enabled-medical-devices-discussion-paper-and-request> accessed 28 December 2026.",
+  "short": "FDA, *Generative AI Discussion Paper*"
+ },
+ "n-peltzman-s-1973": {
+  "full": "Sam Peltzman, 'An Evaluation of Consumer Protection Legislation: The 1962 Drug Amendments' (1973) 81 Journal of Political Economy 1049.",
+  "short": "Peltzman"
+ },
+ "n-isakov-l-2019": {
+  "full": "Leah Isakov, Andrew W Lo and Vahid Montazerhodjat, 'Is the FDA Too Conservative or Too Aggressive? A Bayesian Decision Analysis of Clinical Trial Design' (2019) 211 Journal of Econometrics 117.",
+  "short": "Isakov, Lo and Montazerhodjat"
+ },
+ "n-nhs-england-2026": {
+  "full": "NHS England, *Breast Screening Programme, England 2024–25* (19 February 2026) <https://digital.nhs.uk/data-and-information/publications/statistical/breast-screening-programme/england-2024-2025> accessed 28 December 2026.",
+  "short": "NHS England, *Breast Screening Programme*"
+ },
+ "n-duffy-sw-2022": {
+  "full": "Stephen W Duffy and others, 'The Projected Impact of the COVID-19 Lockdown on Breast Cancer Deaths in England Due to the Cessation of Population Screening: A National Estimation' (2022) 126 British Journal of Cancer 1355.",
+  "short": "Duffy and others"
+ },
+ "n-independent-uk-panel-2012": {
+  "full": "Independent UK Panel on Breast Cancer Screening, 'The Benefits and Harms of Breast Cancer Screening: An Independent Review' (2012) 380 Lancet 1778.",
+  "short": "Independent UK Panel"
+ },
+ "n-lyth-j-2026": {
+  "full": "Johan Lyth and others, 'Cost-Effectiveness of AI-Supported Mammography Screening in Sweden' (2026) 36 European Radiology 754.",
+  "short": "Lyth and others"
+ },
+ "n-moger-ta-2026": {
+  "full": "Tron Anders Moger and others, 'Cost-Effectiveness of Artificial Intelligence in Mammography Screening in Norway' (2026) 33 Journal of Medical Screening 38.",
+  "short": "Moger and others"
+ },
+ "n-incerti-d-2019": {
+  "full": "Devin Incerti and others, 'R You Still Using Excel? The Advantages of Modern Software Tools for Health Technology Assessment' (2019) 22 Value in Health 575.",
+  "short": "Incerti and others"
+ },
+ "n-nice-pmg36-2022": {
+  "full": "National Institute for Health and Care Excellence, *NICE Health Technology Evaluations: The Manual* (PMG36, 2022) para 5.5.15 <https://www.nice.org.uk/process/pmg36> accessed 28 December 2026.",
+  "short": "NICE, *The Manual*"
+ },
+ "n-treharne-c-2020": {
+  "full": "C Treharne and others, 'Still Excelling? An Assessment of Software Used in NICE Single Technology Appraisals and ICER Reports in 2019' (2020) 23 (Supplement 1) Value in Health, abstract PNS128.",
+  "short": "Treharne and others"
+ },
+ "n-notified-body-survey-2026": {
+  "full": "European Commission, *Notified Bodies Survey on Certifications and Applications (MDR/IVDR)* (20th survey, data status 28 February 2026, published 2 July 2026) <https://ppri.goeg.at/system/files/inline-files/2026-02_20NBSurvey_MD_IVD_MDAvailabilityStudy.pdf> accessed 28 December 2026.",
+  "short": "Commission, *Notified Bodies Survey*"
+ },
+ "n-cms-tcet-2024": {
+  "full": "Centers for Medicare & Medicaid Services, 'Medicare Program; Transitional Coverage for Emerging Technologies' 89 Fed Reg 65724 (12 August 2024).",
+  "short": "CMS, 'Transitional Coverage'"
+ },
+ "n-nice-htg739-2025": {
+  "full": "National Institute for Health and Care Excellence, *Artificial Intelligence Technologies to Help Detect Fractures on X-Rays in Urgent Care: Early Value Assessment* (HTG739, 14 January 2025) <https://www.nice.org.uk/guidance/htg739> accessed 28 December 2026.",
+  "short": "NICE, *HTG739*"
+ },
+ "n-mhra-commission-2026": {
+  "full": "Department of Health and Social Care, 'Government Backs Recommendations of NHS Doctors-Led AI Commission' (6 October 2026) <https://www.gov.uk/government/news/government-backs-recommendations-of-nhs-doctors-led-ai-commission> accessed 28 December 2026.",
+  "short": "DHSC, 'AI Commission'"
+ },
+ "n-maringe-c-2020": {
+  "full": "Camille Maringe and others, 'The Impact of the COVID-19 Pandemic on Cancer Deaths Due to Delays in Diagnosis in England, UK: A National, Population-Based, Modelling Study' (2020) 21 Lancet Oncology 1023.",
+  "short": "Maringe and others"
  }
 }
