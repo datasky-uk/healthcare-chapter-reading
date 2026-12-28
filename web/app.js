@@ -34,7 +34,7 @@
     chapter_state: [], chapter_sections: [], section_versions: [], draft_claims: [], claim_reviews: [],
     paper_reviews: [], section_approvals: [], paper_files: [], invites: [], editing: null,
     filters: { q: '', section: '', tag: 'ranked', status: '', access: '' },
-    openPaperId: null, editPaperId: null, channel: null,
+    openPaperId: null, editPaperId: null, linkEditing: false, channel: null,
   };
 
   /* ---------- small helpers ---------- */
@@ -1376,7 +1376,7 @@
       uses.length ? uses.map((u) => h('article', { class: 'used-card' },
         h('div', { class: 'row' },
           h('span', { class: 'small muted' }, `§${u.s} ${sectionInfo(u.s).title} · paragraph ${u.number} · version ${u.v.version}`),
-          h('a', { class: 'small', href: `#/chapter/${u.s}`, onclick: () => dialog.close() }, `Open §${u.s}`)),
+          h('a', { class: 'small', href: `#/chapter/${u.s}`, onclick: closeUnlessDocked }, `Open §${u.s}`)),
         h('div', { class: 'chapter-text used-text' }, renderText(u.para.text, { notes: u.notes, claims, highlightKeys: [p.id] })),
         h('ol', { class: 'footnotes' }, u.notes.map((x) => h('li', { value: String(x.n), class: x.keys.includes(p.id) ? 'fn-this' : null }, italics(x.text))))))
         : h('p', { class: 'muted small' }, 'Not cited in the current draft.'));
@@ -1418,7 +1418,7 @@
         h('span', { class: 'small muted' }, `Claim ${index + 1} of ${total}${claim.section ? ` · §${claim.section}` : ''}`),
         h('span', { class: `badge ${basis[0]}` }, basis[1]),
         claim.status !== 'open' ? h('span', { class: 'badge badge-status' }, claim.status === 'addressed' ? 'Addressed in the rebuild' : 'Dropped in the rebuild') : null,
-        claim.section && claim.anchor ? h('a', { class: 'small', href: `#/chapter/${claim.section}`, onclick: () => dialog.close() }, `Open §${claim.section}`) : null),
+        claim.section && claim.anchor ? h('a', { class: 'small', href: `#/chapter/${claim.section}`, onclick: closeUnlessDocked }, `Open §${claim.section}`) : null),
       quote ? h('blockquote', {}, quote) : null,
       h('p', {}, h('strong', {}, claim.anchor ? 'What the chapter says the paper shows: ' : 'Claim: '), claim.claim,
         claim.pinpoint ? h('span', { class: 'muted' }, ` (p ${claim.pinpoint})`) : null),
@@ -1586,10 +1586,70 @@
 
   /* ---------- paper dialog ---------- */
 
+  // On a wide screen the paper opens as a panel beside the page; otherwise as a dialog over it
+  const DOCK_MIN_WIDTH = 1400;
+  let skipCloseEvents = 0; // the close event arrives after we have re-opened the dialog in the other mode
+  function isDocked() { return dialog.open && dialog.classList.contains('docked'); }
+  function showPaperDialog() {
+    const dock = window.innerWidth >= DOCK_MIN_WIDTH;
+    if (dialog.open && dialog.classList.contains('docked') === dock) return;
+    if (dialog.open) { skipCloseEvents += 1; dialog.close(); }
+    dialog.classList.toggle('docked', dock);
+    document.body.classList.toggle('paper-docked', dock);
+    if (dock) dialog.show(); else dialog.showModal();
+  }
+  function closeUnlessDocked() { if (!isDocked()) dialog.close(); }
   function openPaper(pid) {
+    if (state.openPaperId !== pid) state.linkEditing = false;
     state.openPaperId = pid;
     renderDialog();
-    if (!dialog.open) dialog.showModal();
+    showPaperDialog();
+    dialog.scrollTop = 0;
+  }
+  window.addEventListener('resize', () => { if (dialog.open && state.openPaperId) showPaperDialog(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isDocked() && !e.defaultPrevented) dialog.close();
+  });
+
+  async function savePaperLink(p, url) {
+    if (url && !safeHref(url)) { toast('The link must start with http:// or https://', true); return; }
+    const { error } = await state.sb.rpc('set_paper_link', { p_paper_id: p.id, p_url: url || '' });
+    if (error) { toast(`Could not save the link: ${error.message}`, true); return; }
+    p.link_override = url || null;
+    p.link_override_by = url ? uid() : null;
+    state.linkEditing = false;
+    if (state.openPaperId === p.id) renderDialog();
+    toast(url ? 'Link saved. Everyone now sees this link.' : 'Back to the original links.');
+  }
+
+  function paperLinks(p) {
+    const doiUrl = safeHref(p.doi ? `https://doi.org/${p.doi}` : p.url);
+    const freeUrl = safeHref(p.oa_url);
+    const pdfUrl = safeHref(p.pdf_url);
+    const override = safeHref(p.link_override);
+    const ext = (href, text) => h('a', { href, target: '_blank', rel: 'noopener' }, text);
+    const canOverride = 'link_override' in p; // false until supabase/006_link_override.sql has been run
+    const quiet = (text, onclick) => (canOverride ? h('button', { class: 'btn btn-quiet btn-small', type: 'button', onclick }, text) : null);
+    if (state.linkEditing) {
+      const input = h('input', { type: 'url', id: 'link-override', value: p.link_override || '', placeholder: 'https://…', 'aria-label': 'Link to the paper' });
+      return h('form', { class: 'link-form', onsubmit: (e) => { e.preventDefault(); savePaperLink(p, input.value.trim()); } },
+        h('label', { for: 'link-override', class: 'small' }, 'One link that works, shown to every reader in place of the links above'),
+        h('div', { class: 'row' }, input,
+          h('button', { class: 'btn btn-small', type: 'submit' }, 'Save link'),
+          quiet('Cancel', () => { state.linkEditing = false; renderDialog(); })));
+    }
+    const edit = () => { state.linkEditing = true; renderDialog(); const el = document.getElementById('link-override'); if (el) el.focus(); };
+    if (override) {
+      const by = p.link_override_by ? (p.link_override_by === uid() ? 'you' : readerName(p.link_override_by)) : null;
+      return h('div', { class: 'links' }, ext(override, 'Open the paper ↗'),
+        h('span', { class: 'muted small' }, by ? `Link set by ${by}` : 'Link set by a reader'),
+        quiet('Change link', edit), quiet('Use the original links', () => savePaperLink(p, '')));
+    }
+    return h('div', { class: 'links' },
+      doiUrl ? ext(doiUrl, p.oa_status === 'web' ? 'Official page ↗' : 'Publisher page ↗') : null,
+      p.is_oa && freeUrl && freeUrl !== doiUrl ? ext(freeUrl, 'Free full text ↗') : null,
+      pdfUrl ? ext(pdfUrl, 'PDF ↗') : null,
+      quiet(doiUrl || freeUrl || pdfUrl ? 'Link not working? Set another' : 'Add a link', edit));
   }
 
   function claimControls(p) {
@@ -1698,9 +1758,6 @@
   function renderDialog() {
     const p = paperById(state.openPaperId);
     const flag = FLAG_TEXT[p.verify_flag];
-    const doiUrl = safeHref(p.doi ? `https://doi.org/${p.doi}` : p.url);
-    const freeUrl = safeHref(p.oa_url);
-    const pdfUrl = safeHref(p.pdf_url);
     const adder = p.added_by ? (p.added_by === uid() ? 'you' : readerName(p.added_by)) : null;
     const [readers, others, files] = liveParts(p);
     dialog.replaceChildren(
@@ -1712,10 +1769,7 @@
         h('div', { class: 'stack' },
           h('h2', { id: 'dialog-title' }, p.title || shortCite(p)),
           h('p', { class: 'citation' }, p.citation),
-          h('div', { class: 'links' },
-            doiUrl ? h('a', { href: doiUrl, target: '_blank', rel: 'noopener' }, p.oa_status === 'web' ? 'Official page ↗' : 'Publisher page ↗') : null,
-            p.is_oa && freeUrl && freeUrl !== doiUrl ? h('a', { href: freeUrl, target: '_blank', rel: 'noopener' }, 'Free full text ↗') : null,
-            pdfUrl ? h('a', { href: pdfUrl, target: '_blank', rel: 'noopener' }, 'PDF ↗') : null),
+          paperLinks(p),
           adder ? h('div', { class: 'row' },
             h('span', { class: 'muted small' }, `Added by ${adder} on ${new Date(p.created_at).toLocaleDateString()}`),
             p.added_by === uid() ? [
@@ -1735,7 +1789,13 @@
         others));
   }
 
-  dialog.addEventListener('close', () => { state.openPaperId = null; });
+  dialog.addEventListener('close', () => {
+    if (skipCloseEvents) { skipCloseEvents -= 1; return; }
+    state.openPaperId = null;
+    state.linkEditing = false;
+    dialog.classList.remove('docked');
+    document.body.classList.remove('paper-docked');
+  });
 
   /* ---------- export ---------- */
 

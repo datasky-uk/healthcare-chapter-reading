@@ -192,6 +192,20 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   background: var(--surface); color: var(--text);
 }
 .paper-dialog::backdrop { background: rgba(15, 23, 41, 0.55); }
+/* Wide screens: the paper sits beside the page instead of over it */
+:root { --dock-width: min(820px, 46vw); }
+body.paper-docked { padding-right: var(--dock-width); }
+.paper-dialog.docked {
+  position: fixed; inset: 0 0 0 auto; margin: 0; width: var(--dock-width); height: 100vh; max-height: 100vh;
+  border-width: 0 0 0 1px; border-radius: 0; overflow: auto; z-index: 20; box-shadow: var(--shadow);
+}
+@media (max-width: 1899px) {
+  body.paper-docked .chapter-layout { grid-template-columns: 1fr; }
+  body.paper-docked .chapter-claims { position: static; max-height: none; }
+}
+.link-form { display: flex; flex-direction: column; gap: 6px; }
+.link-form input { flex: 1; min-width: 220px; }
+.links { align-items: center; }
 .dialog-head { position: sticky; top: 0; background: var(--surface); padding: 16px 20px 12px; border-bottom: 1px solid var(--border); display: flex; gap: 12px; align-items: center; z-index: 1; }
 .dialog-head .row { margin-right: auto; }
 .dialog-body { padding: 18px 20px 24px; display: flex; flex-direction: column; gap: 20px; }
