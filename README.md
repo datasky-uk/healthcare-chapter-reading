@@ -6,7 +6,7 @@ A shared web page where the chapter's co-readers claim papers, write structured 
 
 1. **Supabase.**
    - Create a free project at supabase.com.
-   - In *SQL Editor*, paste and run `supabase/schema.sql`, then `supabase/002_added_papers_and_materials.sql`, then `supabase/003_drafting.sql`, then `supabase/004_members_and_invites.sql`, then `supabase/005_eight_sections.sql`. All five are safe to re-run.
+   - In *SQL Editor*, paste and run `supabase/schema.sql`, then `supabase/002_added_papers_and_materials.sql`, then `supabase/003_drafting.sql`, then `supabase/004_members_and_invites.sql`, then `supabase/005_eight_sections.sql`, `supabase/006_link_override.sql` and `supabase/007_link_override_date.sql`. All seven are safe to re-run.
    - In *Authentication → Sign In / Providers*, turn **off** "Allow new users to sign up", so only invited people can sign in.
    - In *Authentication → URL Configuration*, set the Site URL to the tracker address from step 3 and add it to the redirect URLs.
    - **Set up email delivery.** Supabase's built-in sender only delivers to your own project team's addresses, and only a few emails an hour, so it can't reach external collaborators. In *Authentication → Emails → SMTP Settings*, connect a sending service. Your institution's SMTP server works, or a free tier from Resend or Brevo. Then raise the email limit in *Authentication → Rate Limits*.

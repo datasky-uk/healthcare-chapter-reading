@@ -1617,6 +1617,7 @@
     if (error) { toast(`Could not save the link: ${error.message}`, true); return; }
     p.link_override = url || null;
     p.link_override_by = url ? uid() : null;
+    p.link_override_at = url ? new Date().toISOString() : null;
     state.linkEditing = false;
     if (state.openPaperId === p.id) renderDialog();
     toast(url ? 'Link saved. Everyone now sees this link.' : 'Back to the original links.');
@@ -1642,7 +1643,7 @@
     if (override) {
       const by = p.link_override_by ? (p.link_override_by === uid() ? 'you' : readerName(p.link_override_by)) : null;
       return h('div', { class: 'links' }, ext(override, 'Open the paper ↗'),
-        h('span', { class: 'muted small' }, by ? `Link set by ${by}` : 'Link set by a reader'),
+        h('span', { class: 'muted small' }, `Link set by ${by || 'a reader'}${p.link_override_at ? ` on ${new Date(p.link_override_at).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })}` : ''}`),
         quiet('Change link', edit), quiet('Use the original links', () => savePaperLink(p, '')));
     }
     return h('div', { class: 'links' },
